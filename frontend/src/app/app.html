@@ -1,0 +1,54 @@
+﻿<div style="font-family: Arial, sans-serif; padding: 20px;">
+  <h1>{{ title() }}</h1>
+  <p>Microservices Architecture Output</p>
+
+  <div style="display: flex; gap: 20px;">
+    <div style="flex: 1; border: 1px solid #ccc; padding: 15px; border-radius: 5px;">
+      <h2>User Service (Port 8081)</h2>
+      <button (click)="createUser()">Create User</button>
+      <button (click)="loadUsers()">Refresh</button>
+      <table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
+        <thead>
+          <tr style="background: #f4f4f4;"><th>ID</th><th>Name</th><th>Email</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of users()" style="border-bottom: 1px solid #eee;">
+            <td>{{ u.id }}</td><td>{{ u.name }}</td><td>{{ u.email }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="flex: 1; border: 1px solid #ccc; padding: 15px; border-radius: 5px;">
+      <h2>Appointment Service (Port 8082)</h2>
+      <button (click)="createAppointment()">Create Appointment</button>
+      <button (click)="loadAppointments()">Refresh</button>
+      <table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
+        <thead>
+          <tr style="background: #f4f4f4;"><th>ID</th><th>User ID</th><th>Desc</th><th>Time</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of appointments()" style="border-bottom: 1px solid #eee;">
+            <td>{{ a.id }}</td><td>{{ a.userId }}</td><td>{{ a.description }}</td><td>{{ a.appointmentTime | date:'shortTime' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="flex: 1; border: 1px solid #ccc; padding: 15px; border-radius: 5px;">
+      <h2>Batch Service (Port 8083)</h2>
+      <button (click)="runBatchJob()">Run Job</button>
+      <button (click)="loadBatchJobs()">Refresh</button>
+      <table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
+        <thead>
+          <tr style="background: #f4f4f4;"><th>ID</th><th>Job Name</th><th>Status</th><th>Time</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let b of batchJobs()" style="border-bottom: 1px solid #eee;">
+            <td>{{ b.id }}</td><td>{{ b.jobName }}</td><td>{{ b.status }}</td><td>{{ b.executionTime | date:'shortTime' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
